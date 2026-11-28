@@ -1,0 +1,10 @@
+source_id,title,source_type,origin_url,version,category,download_method,local_path
+OTA001,NXP Full Vehicle OTA Whitepaper,PDF,https://www.nxp.com/docs/en/white-paper/Making-Full-Vehicle-OTA-Updates-Reality-WP.pdf,2016,OTA_ARCH,LOCAL,C:/Users/16678/Downloads/Documents/Making-Full-Vehicle-OTA-Updates-Reality-WP.pdf
+OTA002,Aptiv OTA Flexible Architecture,PDF,https://www.aptiv.com/docs/default-source/white-papers/2021_aptiv_whitepaper_ota_updates.pdf,2026,OTA_ARCH,LOCAL,C:/Users/16678/Downloads/Documents/2026_aptiv_whitepaper_ota-flexible.pdf
+OTA003,RAUC,GIT,https://github.com/rauc/rauc.git,master,OTA_SOP,GIT,
+OTA004,py-uds,GIT,https://github.com/mdabrowski1990/uds.git,v5.0.0,UDS,GIT,
+OTA005,udsoncan,GIT,https://github.com/pylessard/python-udsoncan.git,latest,UDS,GIT,
+OTA006,AOSP OTA Docs zh,HTML,https://source.android.google.cn/docs/core/ota?hl=zh-cn,latest,OTA_SOP,HTML,
+OTA007,UN R156 Regulation,PDF,,2021,REG,LOCAL,C:/Users/16678/Downloads/Documents/R156e (2).pdf
+OTA008,Uptane Standard 2.1.0,PDF,,2.1.0,OTA_SEC,LOCAL,C:/Users/16678/Downloads/Documents/uptane-standard.2.1.0-47b4fe14eccc61fe82dcacaf7c43404a.pdf
+OTA009,Uptane Deployment Guide 2.1.0,PDF,,2.1.0,OTA_SEC,LOCAL,C:/Users/16678/Downloads/Documents/V2.1.0_uptane_deploy.pdf

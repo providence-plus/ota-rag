@@ -1,0 +1,36 @@
+# RAG 第一版依赖
+# 说明：Python 3.14 上均有官方预编译 wheel（已实测核实）
+
+# --- 向量化：sentence-transformers 会自动带入 torch / transformers / tokenizers ---
+sentence-transformers>=6.0
+
+# --- 向量检索：注意包名是 faiss-cpu，不是 faiss ---
+faiss-cpu>=1.15
+
+# --- 数值计算 ---
+numpy>=2.0
+
+# --- 配置读取 ---
+pyyaml>=6.0
+
+# --- LLM 调用：Ollama / DeepSeek / 通义 均为此 OpenAI 兼容 SDK ---
+openai>=1.50
+
+# --- 测试 ---
+pytest>=8.0
+
+# --- 进度条（建索引时看进度）---
+tqdm>=4.66
+
+# --- PDF 解析（V2 新增）。注意：pymupdf4llm 2.0 在 PyPI 是空占位包，
+#     4llm 功能已并入 pymupdf 2.x 主包，装这个即可 ---
+pymupdf>=2.0
+
+# --- HTML → Markdown（V2 新增，AOSP 文档抓取用）---
+html2text>=2024.2.26
+
+# --- Web 服务（V3 新增）：FastAPI + uvicorn 把 pipeline 暴露成 HTTP API ---
+# python-multipart 是 FastAPI 处理文件上传（表单/文件）的依赖
+fastapi>=0.100
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9

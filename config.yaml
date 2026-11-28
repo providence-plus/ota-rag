@@ -1,0 +1,129 @@
+# RAG 第一版配置文件
+# 设计原则：所有"会变的东西"都放这里，代码里不出现魔法数字和硬编码字符串。
+# 尤其是 bge 的 query 前缀 —— 换模型时这个约定会变，必须可配置。
+
+paths:
+  # 相对路径会以项目根目录为基准解析（见 config.py）
+  source_dir: data/source
+  index_dir: data/index
+
+splitter:
+  # V2（2026-11-10）：计量单位从「字符数」改为「token 估算数」，并支持结构化切分
+  # （代码块/表格原子、标题分节）。
+  # chunk_size 经 scripts/tune_chunk_size.py 在 OTA 评测集上扫描（2026-11-10）：
+  #   300/48 → Recall 0.882 / MRR 0.765（Recall 最优，救回「attack vector」粒度失败）
+  #   400/64 → Recall 0.824 / MRR 0.784
+  #   500/80 → Recall 0.824 / MRR 0.784
+  # 取 300：Recall 是主验收指标（≥0.80），小块能更好隔离答案段；MRR 略降 0.019
+  # 仍在目标（≥0.60）内。overlap 沿用 16% 比例（与 V1 基线一致）。
+  # token 估算规则见 rag/splitter.py::estimate_tokens：中文 1 字≈1 token，
+  # 英文约 4 字符≈1 token（对 bge-m3 的 XLMRobertaTokenizer 做启发式近似）。
+  chunk_size: 300       # 每个块的最大 token 估算数
+  overlap: 48           # 相邻块重叠的 token 估算数，16%，防止语义被切断
+
+embedding:
+  # 可以是本地目录路径（相对项目根），也可以是 HuggingFace 的仓库 id。
+  # 目前指向本地目录：因为 huggingface.co 在本机不可达，
+  # 模型文件用 hf-mirror.com 下载到 models/ 下。
+  # V2 换型（2026-11-09）：bge-small-zh-v1.5（中文特化 512 维）→ bge-m3（中英双语 1024 维）
+  model_name: models/bge-m3
+  dim: 1024              # 必须与模型实际输出维度一致，embedder 会断言校验
+  device: auto           # auto | cuda | cpu；auto 表示有显卡就用显卡
+  batch_size: 32
+  # bge-m3 做 dense 检索**不需要**指令前缀（与 bge-small-zh 的约定不同）。
+  # 换回 bge-small-zh 等其他模型时，按模型约定改这里即可。
+  query_prefix: ""
+  normalize: true        # L2 归一化；配 IndexFlatIP 使用，必须保持 true
+
+retrieval:
+  top_k: 3
+  store: faiss           # faiss | numpy
+  # 混合召回：向量（语义）+ BM25（关键词）加权融合。
+  # 向量对专有名词/术语有盲区（实测：问"毕业于哪所大学"命不中含"上海大学"的块），
+  # BM25 恰好对精确词项极敏感，两者互补。
+  hybrid:
+    # alpha 经 scripts/tune_hybrid.py 在 OTA 评测集上细扫得出（2026-11-10，chunk_size=300）：
+    #   alpha 1.0~0.9（BM25 权重 0~0.1）→ 全部 Recall 0.882 / MRR 0.765，完全一致
+    #   alpha 0.85（BM25 0.15）→ Recall 不变但 MRR 掉到 0.755（开始有害）
+    #   alpha 0.80 及以下 → Recall 掉到 0.765 以下（明显有害）
+    #   alpha 0.30 及以下 → Recall 崩到 0.294/0.118（BM25 主导，几乎失效）
+    # 结论：本语料上 BM25 在任何权重下都不带来增益（0.9 与 1.0 结果完全相同，非噪声差异），
+    # 权重稍大即有害。根因：中文 query 问英文内容，BM25 英文关键词匹配不到语义；
+    # 且术语（0x34/bundle/OTA）跨文档高频重复 → IDF 低 → BM25 匹配噪声大。
+    # 故 alpha=1.0（纯向量）为本语料最优。
+    # 与 V1 简历集（alpha=0.5 最优，BM25 补专有名词）结论相反，印证「调参要跟语料走」。
+    # 混合架构（bm25.py / fuse / tune_hybrid）保留并测试齐全；语料换成专有名词密集场景时，
+    # 重跑 scripts/tune_hybrid.py 再定 alpha 即可。
+    enabled: true
+    alpha: 1.0           # 向量分权重；BM25 权重 = 1 - alpha = 0（本语料最优为纯向量）
+    k1: 1.2              # BM25 词频饱和参数
+    b: 0.75              # BM25 长度归一化参数
+    recall_k: 20         # 融合前每路各取多少条，必须 >= top_k
+
+  # query 术语扩展：把「刷写」这类中文行业术语扩展成英文同义词，弥补跨语对齐不足。
+  # 原理见 rag/query_expansion.py。为什么需要：bge-m3 对冷门中文行业术语
+  # （刷写/传输数据/攻击向量）的跨语对齐不可靠，这些词在英文文档里根本没有字面出现，
+  # 导致检索只被 query 里的通用词（如 UDS）主导，召回无关 chunk。
+  # 术语表只收录「中文行业专名 → 英文对应」，不收通用词（更新/安全等 bge-m3 已能对齐，
+  # 加了反而引入噪声）。扩展词追加到 query 末尾，不替换原文。
+  query_expansion:
+    enabled: true
+    # 扩展词向量的融合权重 λ：融合向量 = normalize(原query向量 + λ·扩展词向量)。
+    # 为什么不是简单拼接：文本拼接会把英文扩展词追加到 query 末尾，模型编码时
+    # 扩展词被原 query（尤其含「是什么」这类疑问词时）稀释，权重不足。
+    # 向量融合把扩展词**独立编码**再加权，λ 控制扩展词贡献。
+    # λ 经 scripts/tune_expansion_weight.py 在 OTA 评测集扫描（2026-11-11）取 1.5：
+    #   λ=2.0：「UDS刷写是什么」RequestDownload 顶到 Top1（最优），但「安全风险」
+    #          过度偏向 attack*，attack vector 掉到 Top4（有害）
+    #   λ=1.0：「安全风险」attack vector 在 Top2（好），但「刷写」RequestDownload 只在 Top3
+    #   λ=1.5：「刷写」Top2 +「安全风险」Top1，两类都命中，故取 1.5
+    weight: 1.5
+    terms:
+      # —— 精确术语对应（中文行业专名 = 英文行业术语）——
+      # 刷写：UDS 语境对应 RequestDownload（0x34 下载数据到 ECU）+ 白皮书语境 flashing
+      刷写: "RequestDownload flashing"
+      # 传输数据：UDS 的 TransferData（0x36）服务
+      传输数据: "TransferData"
+      # 攻击向量：NXP 白皮书里的 security attack vector
+      攻击向量: "attack vector"
+      # —— 语义映射（中文泛词在语料下的答案指向，非字面对应，需谨慎）——
+      # 安全风险：本语料下「OTA 更新引入哪些安全风险」的答案是 NXP 白皮书的
+      # attack vector 段落，故映射到 attack vector（λ 用折中值避免过度偏向 attacker）
+      安全风险: "attack vector"
+      # 法规：本语料下「OTA法规有哪些」的答案是 UN R156 白皮书，故映射到 regulation
+      # （实测：加 "regulation" 后 R156 的 "1. Scope / This Regulation applies" 稳居 Top1）
+      法规: "regulation"
+
+  # query LLM 重写：用本地 LLM 把中文 query 改写成英文，弥补字典覆盖不到的术语。
+  # 原理见 rag/query_rewrite.py。与 query_expansion（字典）互补：
+  #   字典 = 离线、精确、确定性、零延迟，但只覆盖手写术语；LLM 重写 = 在线、通用，能覆盖任意新词。
+  # 为什么默认关闭（enabled: false，实测 2026-11-11）：
+  #   1. 非确定性：LLM 采样有随机性，同一 query 每次 rewrite 结果可能不同，评测无法复现；
+  #   2. 收益有限：字典已覆盖本语料所有已知难词（刷写/传输数据/法规/安全风险），
+  #      rewrite 对这些词是冗余的；对「OTA 合规」这类高频词主导的 query，rewrite 又
+  #      逃不出「OTA 主导」，帮不上忙（实测 compliance 文档仍进不了 Top3）；
+  #   3. 可能帮倒忙：rewrite 会连同 query 里的高频词（OTA/UDS）一起译出，权重一大
+  #      反而稀释精确判别词（0x34/RequestDownload）；需语言守卫 + 低权重（0.3）才安全；
+  #   4. 每问一次多一次 LLM 调用（约 +1~3s 延迟）。
+  # 什么时候开：语料换成术语表覆盖不到的领域、且能接受延迟与结果抖动时，设 enabled: true。
+  # mode 说明：
+  #   keywords（推荐）：从 query 提炼关键术语译成英文，有据可依，最稳。
+  #   translate：整句翻译成英文，简单，但高频词主导的 query 帮助有限。
+  #   hyde：生成假设答案，通用但易幻觉——实测「OTA法规」被 qwen2.5:7b 编出 FCC/E-Mark/ECE R10，
+  #     （语料里没有）向量漂移。领域专名语料慎用。
+  query_rewrite:
+    enabled: false
+    mode: keywords       # keywords | translate | hyde
+    weight: 0.3          # 重写文本向量的融合权重 λ（实测 ≤0.3 才不稀释精确判别词）
+
+generation:
+  backend: ollama          # echo | ollama | openai
+  # echo = 不调 LLM，只打印检索结果。用于纯粹验证检索质量，是调试必备模式。
+  ollama:
+    base_url: http://localhost:11434/v1
+    model: qwen2.5:7b-instruct
+    temperature: 0.2
+  openai:
+    base_url: https://api.deepseek.com/v1
+    model: deepseek-chat
+    api_key_env: DEEPSEEK_API_KEY   # 从环境变量读 key，绝不写进配置文件

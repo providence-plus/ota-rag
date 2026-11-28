@@ -1,0 +1,15 @@
+{"q": "我毕业于哪所大学", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["上海大学"], "type": "专有名词"}
+{"q": "我大学读的什么专业", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["自动化"], "type": "专有名词"}
+{"q": "雅思总分是多少", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["7.0"], "type": "关键词术语"}
+{"q": "插班生考试最后考了吗", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["插班生"], "type": "关键词术语"}
+{"q": "留学计划为什么终止了", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["违约金"], "type": "关键词术语"}
+{"q": "初中入学考试我考得怎么样", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["全校第一"], "type": "关键词术语"}
+{"q": "我父亲是做什么工作的", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["历史老师"], "type": "语义改写"}
+{"q": "小学时候哪门课最突出", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["语文"], "type": "语义改写"}
+{"q": "高中为什么选了实验三中而不是一中", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["自律"], "type": "语义改写"}
+{"q": "高考考得怎么样", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["失利"], "type": "语义改写"}
+{"q": "保研为什么放弃了", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["保研"], "type": "语义改写"}
+{"q": "初中时有没有被人欺负", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["霸凌"], "type": "语义改写"}
+{"q": "大二期间发生了什么影响上学的大事", "gold_source": "脱敏版教育经历_仅保留信息.md", "must_terms": ["疫情"], "type": "语义改写"}
+{"q": "我现在每个月工资多少", "gold_source": "", "must_terms": [], "type": "无答案拒答"}
+{"q": "我养了几只猫", "gold_source": "", "must_terms": [], "type": "无答案拒答"}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTA Engineering Knowledge Base</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===================== 页头 ===================== -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+        </svg>
+        <div class="header-text">
+          <h1 class="title">OTA Engineering Knowledge Base</h1>
+          <p class="subtitle">Automotive OTA · UDS · Diagnostics · Software Update</p>
+        </div>
+      </div>
+      <span class="badge">Local RAG</span>
+    </header>
+
+    <!-- ===================== Tab 导航 ===================== -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="qa" role="tab" aria-selected="true">知识问答</button>
+      <button class="tab" data-tab="corpus" role="tab" aria-selected="false">语料管理</button>
+      <button class="tab" data-tab="debug" role="tab" aria-selected="false">检索调试</button>
+    </nav>
+
+    <!-- ===================== Tab 1：知识问答 ===================== -->
+    <section class="panel active" id="panel-qa" role="tabpanel">
+      <h2 class="panel-title">Knowledge Search</h2>
+      <textarea id="qa-input" class="qa-input" rows="3"
+        placeholder="UDS 0x72 错误码是什么意思？"></textarea>
+
+      <div class="qa-controls">
+        <select id="qa-source" class="select">
+          <option value="">全部知识域</option>
+        </select>
+        <button id="qa-submit" class="btn-primary">查询</button>
+      </div>
+
+      <div class="common-queries">
+        <h3 class="block-title">常见查询</h3>
+        <ul class="common-list" id="common-list">
+          <li data-q="0x72 是什么错误？"><span>0x72 是什么错误？</span><i aria-hidden="true">↖</i></li>
+          <li data-q="UDS 离线刷写的指令顺序是什么？"><span>UDS 离线刷写的指令顺序是什么？</span><i aria-hidden="true">↖</i></li>
+          <li data-q="R156 对升级兼容性有哪些要求？"><span>R156 对升级兼容性有哪些要求？</span><i aria-hidden="true">↖</i></li>
+          <li data-q="Android OTA 更新失败后如何回滚？"><span>Android OTA 更新失败后如何回滚？</span><i aria-hidden="true">↖</i></li>
+        </ul>
+      </div>
+
+      <div id="qa-result" class="qa-result hidden"></div>
+    </section>
+
+    <!-- ===================== Tab 2：语料管理 ===================== -->
+    <section class="panel" id="panel-corpus" role="tabpanel">
+      <div class="corpus-summary" id="corpus-summary">
+        <div class="stat"><span class="stat-num" id="stat-doc">–</span><span class="stat-label">文档</span></div>
+        <div class="stat"><span class="stat-num" id="stat-chunk">–</span><span class="stat-label">Chunk</span></div>
+        <div class="stat"><span class="stat-num" id="stat-source">–</span><span class="stat-label">数据源</span></div>
+        <div class="stat"><span class="stat-num" id="stat-pending">–</span><span class="stat-label">待索引</span></div>
+      </div>
+
+      <div class="corpus-actions">
+        <div class="upload-box">
+          <label class="upload-label" for="upload-file">上传文档（.md / .txt / .pdf）</label>
+          <div class="upload-row">
+            <input type="file" id="upload-file" accept=".md,.markdown,.txt,.pdf">
+            <select id="upload-source" class="select">
+              <option value="">归属：新建「_uploads」</option>
+            </select>
+            <button id="upload-submit" class="btn-primary">上传</button>
+          </div>
+          <p id="upload-msg" class="hint"></p>
+        </div>
+
+        <div class="reindex-box">
+          <button id="reindex-submit" class="btn-secondary">重新索引</button>
+          <div class="progress hidden" id="reindex-progress">
+            <div class="progress-bar"><div class="progress-fill" id="reindex-fill"></div></div>
+            <span class="progress-text" id="reindex-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="corpus-list" class="corpus-list"></div>
+    </section>
+
+    <!-- ===================== Tab 3：检索调试 ===================== -->
+    <section class="panel" id="panel-debug" role="tabpanel">
+      <div class="debug-controls">
+        <input type="text" id="debug-input" class="debug-input"
+          placeholder="输入 query，对比三路召回结果" value="0x34 服务是干什么的">
+        <select id="debug-topk" class="select">
+          <option value="3">Top 3</option>
+          <option value="5">Top 5</option>
+          <option value="10">Top 10</option>
+        </select>
+        <button id="debug-submit" class="btn-primary">对比</button>
+      </div>
+
+      <div id="debug-consistent" class="consistent hidden"></div>
+
+      <div id="debug-result" class="debug-result"></div>
+    </section>
+
+    <!-- ===================== 页脚 ===================== -->
+    <footer class="footer" id="footer">
+      <span>本地 RAG 后端 · 状态检测中…</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

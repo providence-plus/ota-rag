@@ -1,0 +1,17 @@
+{"q": "FAISS 里的 IP 指的是什么", "gold_source": "02-FAISS索引类型.md", "must_terms": ["内积"], "type": "语义改写"}
+{"q": "bge 模型做检索时 query 前面要加什么", "gold_source": "03-Embedding模型选型.md", "must_terms": ["前缀"], "type": "语义改写"}
+{"q": "相邻的两个块之间为什么要保留重叠", "gold_source": "04-文档切分策略.md", "must_terms": ["切断"], "type": "语义改写"}
+{"q": "RAG 生成答案时温度参数设多少", "gold_source": "05-RAG提示词工程.md", "must_terms": ["0.1", "0.3"], "type": "语义改写"}
+{"q": "为什么要先对向量做归一化", "gold_source": "01-向量检索基础.md", "must_terms": ["内积", "余弦"], "type": "语义改写"}
+{"q": "评测集为什么要包含资料里没有答案的问题", "gold_source": "06-RAG评测指标.md", "must_terms": ["拒答"], "type": "语义改写"}
+{"q": "IndexFlatIP 和 IndexFlatL2 有什么区别", "gold_source": "02-FAISS索引类型.md", "must_terms": ["欧氏"], "type": "关键词术语"}
+{"q": "overlap 的作用是什么", "gold_source": "04-文档切分策略.md", "must_terms": ["重叠"], "type": "关键词术语"}
+{"q": "BAAI/bge-small-zh-v1.5 的向量维度是多少", "gold_source": "03-Embedding模型选型.md", "must_terms": ["512"], "type": "关键词术语"}
+{"q": "MTEB 是做什么的", "gold_source": "03-Embedding模型选型.md", "must_terms": ["评测"], "type": "关键词术语"}
+{"q": "一万条以内的数据推荐用哪种索引", "gold_source": "02-FAISS索引类型.md", "must_terms": ["IndexFlatIP"], "type": "关键词术语"}
+{"q": "维度是不是越高越好", "gold_source": "03-Embedding模型选型.md", "must_terms": ["存储", "速度"], "type": "语义改写"}
+{"q": "FAISS 不保存元数据，那怎么找回原文", "gold_source": "02-FAISS索引类型.md", "must_terms": ["chunk_id"], "type": "语义改写"}
+{"q": "怎么验证切分时偏移量没有算错", "gold_source": "04-文档切分策略.md", "must_terms": ["切片", "断言"], "type": "语义改写"}
+{"q": "第一版为什么不用 RAGAS 做自动评测", "gold_source": "06-RAG评测指标.md", "must_terms": ["裁判"], "type": "语义改写"}
+{"q": "如何用 Python 写一个区块链", "gold_source": "", "must_terms": [], "type": "无答案拒答"}
+{"q": "我们公司的差旅报销标准是多少", "gold_source": "", "must_terms": [], "type": "无答案拒答"}

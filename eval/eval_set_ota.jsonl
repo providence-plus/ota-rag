@@ -1,0 +1,22 @@
+{"q": "UDS 协议里 0x34 这个服务是干什么的", "gold_source": "OTA004_pyuds/docs_source_pages_knowledge_base_service.md", "must_terms": ["RequestDownload"], "type": "关键词术语"}
+{"q": "UDS 中负责传输数据块的服务号是哪个", "gold_source": "OTA004_pyuds/docs_source_pages_knowledge_base_service.md", "must_terms": ["TransferData"], "type": "语义改写"}
+{"q": "UDS 的 0x2E 服务名是什么", "gold_source": "OTA004_pyuds/docs_source_pages_knowledge_base_service.md", "must_terms": ["WriteDataByIdentifier"], "type": "关键词术语"}
+{"q": "RAUC 的 bundle 文件里都包含哪些内容", "gold_source": "OTA003_rauc/docs_terminology.md", "must_terms": ["squashfs", "manifest"], "type": "中英跨语"}
+{"q": "RAUC 里 slot 这个概念是什么意思", "gold_source": "OTA003_rauc/docs_terminology.md", "must_terms": ["Slot"], "type": "中英跨语"}
+{"q": "RAUC 中用途相同的 slot 会被归为什么", "gold_source": "OTA003_rauc/docs_terminology.md", "must_terms": ["rootfs", "appfs"], "type": "语义改写"}
+{"q": "Uptane 标准里 Director repository 的作用是什么", "gold_source": "OTA008_uptanestandard210/uptane-standard.2.1.0-47b4fe14eccc61fe82dcacaf7c43404a.md", "must_terms": ["Director repository"], "type": "中英跨语"}
+{"q": "Uptane 的 Image repository 里存的是什么", "gold_source": "OTA008_uptanestandard210/uptane-standard.2.1.0-47b4fe14eccc61fe82dcacaf7c43404a.md", "must_terms": ["Image repository"], "type": "中英跨语"}
+{"q": "Uptane 里的 Primary ECU 和 Secondary ECU 分别承担什么", "gold_source": "OTA008_uptanestandard210/uptane-standard.2.1.0-47b4fe14eccc61fe82dcacaf7c43404a.md", "must_terms": ["Primary ECU"], "type": "中英跨语"}
+{"q": "UN R156 法规里 RXSWIN 指的是什么", "gold_source": "OTA007_unr156regulation/R156e (2).md", "must_terms": ["RXSWIN"], "type": "关键词术语"}
+{"q": "R156 法规里的 SUMS 是什么的缩写", "gold_source": "OTA007_unr156regulation/R156e (2).md", "must_terms": ["SUMS"], "type": "关键词术语"}
+{"q": "Android 的虚拟 A/B 更新相比旧方案有哪些优势", "gold_source": "OTA006_aospotadocszh/virtual_ab.md", "must_terms": ["回滚", "无缝", "快照"], "type": "语义改写"}
+{"q": "AOSP 文档说 A/B 无缝更新的好处是什么", "gold_source": "OTA006_aospotadocszh/ab.md", "must_terms": ["宕机"], "type": "语义改写"}
+{"q": "虚拟 A/B 更新里 COW 设备是做什么用的", "gold_source": "OTA006_aospotadocszh/virtual_ab.md", "must_terms": ["COW"], "type": "关键词术语"}
+{"q": "NXP 白皮书里 OTA Manager 负责什么", "gold_source": "OTA001_nxpfullvehicleotawhitepaper/Making-Full-Vehicle-OTA-Updates-Reality-WP.md", "must_terms": ["OTA Manager"], "type": "中英跨语"}
+{"q": "Aptiv 认为优化 OTA 的关键是什么", "gold_source": "OTA002_aptivotaflexiblearchitecture/2026_aptiv_whitepaper_ota-flexible.md", "must_terms": ["centralizing"], "type": "语义改写"}
+{"q": "整车 OTA 更新会引入哪些安全风险", "gold_source": "OTA001_nxpfullvehicleotawhitepaper/Making-Full-Vehicle-OTA-Updates-Reality-WP.md", "must_terms": ["attack vector"], "type": "语义改写"}
+{"q": "UDS刷写是什么", "gold_source": "OTA005_udsoncan/doc_source_udsoncan_services.md", "must_terms": ["RequestDownload"], "type": "中英跨语"}
+{"q": "OTA法规有哪些，随便列几个", "gold_source": "OTA007_unr156regulation/R156e (2).md", "must_terms": ["Regulation"], "type": "中英跨语"}
+{"q": "如何用 UDS 协议刷写特斯拉的电池管理系统", "gold_source": "", "must_terms": [], "type": "无答案拒答"}
+{"q": "我们公司内部 OTA 服务器的登录地址是什么", "gold_source": "", "must_terms": [], "type": "无答案拒答"}
+{"q": "用 Rust 语言从头写一个 OTA 更新服务器需要哪些步骤", "gold_source": "", "must_terms": [], "type": "无答案拒答"}

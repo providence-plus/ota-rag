@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+
+# Agent 工作区（本地会话数据）
+.workbuddy/
+
+# embedding 模型（2GB+，按 README 用 hf-mirror 下载）
+models/
+
+# 数据：raw 是下载物、source 是归一化语料（版权原因不上传）、index 是本地生成物
+# 数据源清单在 data/sources/manifest.csv，用 scripts/ingest_sources.py 重新拉取
+data/raw/
+data/source/
+data/index/
+data/index_backup_bgesmall/
+data/archive/
+
+# 日志
+*.log
