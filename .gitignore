@@ -22,3 +22,9 @@ data/archive/
 
 # 日志
 *.log
+
+# 内部迭代文档（本地保留，不入公开仓库）
+design.md
+plan.md
+plan_ota.md
+docs/*.md
