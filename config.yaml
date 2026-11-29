@@ -121,7 +121,7 @@ generation:
   # echo = 不调 LLM，只打印检索结果。用于纯粹验证检索质量，是调试必备模式。
   ollama:
     base_url: http://localhost:11434/v1
-    model: qwen2.5:7b-instruct
+    model: qwen2.5:1.5b-instruct
     temperature: 0.2
   openai:
     base_url: https://api.deepseek.com/v1
